@@ -1,0 +1,11 @@
+# Treat all Python files as Python language
+*.py linguist-language=Python
+
+# Treat Markdown and PDF files as documentation
+*.md linguist-documentation
+*.pdf linguist-documentation
+
+# Include SQL and YAML files in language stats
+*.sql linguist-language=SQL
+*.yml linguist-language=YAML
+*.yaml linguist-language=YAML
