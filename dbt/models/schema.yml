@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: adm
+    schema: main
+    tables:
+      - name: laps
+        description: "Laps table"
+      - name: car_data
+        description: "Car data table"
+      - name: race_control_messages
+        description: "Race control messages table"
+      - name: schedule
+        description: "Schedule table"
+      - name: session_results
+        description: "Session results table"
+      - name: weather
+        description: "Weather table"

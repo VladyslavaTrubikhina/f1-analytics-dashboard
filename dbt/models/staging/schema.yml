@@ -1,0 +1,385 @@
+version: 2
+
+models:
+  - name: stg_weather
+    description: This staging model transforms raw weather data from the 'adm.weather' source.
+    columns:
+      - name: time_interval
+        description: "Time of the weather record, cast to INTERVAL type."
+        tests:
+          - not_null
+      - name: air_temp
+        tests:
+          - not_null
+      - name: air_temp_category
+        description: "Categorized air temperature"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Very low (<15°C)',
+                'Low (15°C to 20°C)',
+                'Moderate (20°C to 27°C)',
+                'High (27°C to 32°C)',
+                'Very High (>32°C)',
+                'Unknown'
+              ]
+      - name: humidity
+        tests:
+          - not_null
+      - name: humidity_category
+        description: "Categorized humidity levels."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Low (<30%)',
+                'Moderate (30% to 60%)',
+                'High (60% to 80%)',
+                'Very high (>80%)',
+                'Unknown'
+              ]
+      - name: pressure
+        tests:
+          - not_null
+      - name: pressure_category
+        description: "Categorized atmospheric pressure."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Low (<990 hPa)',
+                'Moderate (990 to 1015 hPa)',
+                'High (1015 to 1025 hPa)',
+                'Very high (1020 to 1030 hPa)',
+                'Unknown'
+              ]
+      - name: rainfall_present
+        description: "Boolean indicating if rainfall was present."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+      - name: track_temp
+        tests:
+          - not_null
+      - name: track_temp_category
+        description: "Categorized track temperature."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Very Low (<20°C)',
+                'Low (20°C to 30°C)',
+                'Moderate (30°C to 40°C)',
+                'High (40°C to 50°C)',
+                'Very High (>50°C)',
+                'Unknown'
+              ]
+      - name: wind_direction
+        tests:
+          - not_null
+      - name: wind_speed
+        tests:
+          - not_null
+      - name: wind_speed_category
+        description: "Categorized wind speed."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [
+                'Very Low (<5 km/h)',
+                'Low (5 to 15 km/h)',
+                'Moderate (15 to 25 km/h)',
+                'High (25 to 35 km/h)',
+                'Very High (>35 km/h)',
+                'Unknown'
+              ]
+      - name: event_date
+        description: "Date of the event (parsed from string format)."
+        data_type: "DATE"
+        tests:
+          - not_null
+      - name: event_name
+        description: "Name of the racing event."
+        tests:
+          - not_null
+      - name: event_type
+        description: "Type of racing event"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Race', 'Qualifying']
+  - name: stg_session_results
+    description: Staging model for session results sourced from `adm.session_results`.
+    columns:
+      - name: driver_number
+        description: "Driver numper per event"
+        tests:
+          - not_null
+      - name: driver_code
+        description: "3-letter driver abbreviation."
+        tests:
+          - not_null
+      - name: full_name
+        description: "Driver's full name."
+        tests:
+          - not_null
+      - name: driver_id
+        description: "Driver's unique identifier for the driver."
+        tests:
+          - not_null
+      - name: team_name
+        description: "Name of the team the driver is part of."
+        tests:
+          - not_null
+      - name: team_color
+        description: "Team color HEX code."
+        tests:
+          - not_null
+      - name: team_id
+        description: "Unique identifier for the team."
+        tests:
+          - not_null
+      - name: headshot_url
+        description: "URL to driver's headshot image."
+        tests: 
+          - not_null
+      - name: countryCode
+        tests:
+          - not_null
+      - name: position
+        tests: 
+          - not_null
+      - name: classified_position
+        tests: 
+          - not_null
+      - name: status
+        description: "Session status for the driver."
+        tests: 
+          - not_null
+      - name: event_date
+        description: "Date of the event."
+        tests:
+          - not_null
+      - name: event_name
+        description: "Name of the racing event."
+        tests:
+          - not_null
+      - name: event_type
+        description: "Type of event."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Race', 'Qualifying']
+  - name: stg_schedule
+    description: Staging table for race schedule data, cleaned and typed from the source `adm.schedule`.
+    columns:
+      - name: round_number
+        description: "Number of the round in the racing season."
+        tests:
+          - not_null
+      - name: country
+        description: "Country where the event is held."
+        tests:
+          - not_null
+      - name: official_event_name
+        description: "Official full name of the event."
+        tests:
+          - not_null
+      - name: event_name
+        description: "Simplified or short name of the event."
+        tests:
+          - not_null
+      - name: event_date
+        description: "Date of the event."
+        tests:
+          - not_null
+      - name: event_format
+        description: "Format of the event."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['conventional', 'sprint', 'sprint_shootout']
+      - name: total_laps
+        description: "Total number of laps for the race."
+        tests:
+          - not_null
+      - name: session_1
+        description: "Name of the first session."
+        tests:
+          - not_null
+      - name: session_1_date_utc
+        description: "Timestamp for the first session in UTC."
+        tests:
+          - not_null
+      - name: session_2
+        description: "Name of the second session"
+        tests:
+          - not_null
+      - name: session_2_date_utc
+        description: "Timestamp for the second session in UTC."
+        tests:
+          - not_null
+      - name: session_3
+        description: "Name of the third session"
+        tests:
+          - not_null
+      - name: session_3_date_utc
+        description: "Timestamp for the third session in UTC."
+        tests:
+          - not_null
+      - name: session_4
+        description: "Name of the fourth session"
+        tests:
+          - not_null
+      - name: session_4_date_utc
+        description: "Timestamp for the fourth session in UTC."
+        tests:
+          - not_null
+      - name: session_5
+        description: "Name of the fifth session"
+        tests:
+          - not_null
+      - name: session_5_date_utc
+        description: "Timestamp for the fifth session in UTC."
+        tests:
+          - not_null
+  - name: stg_race_control_messages
+    description: Staging model for race control messages data, cleaned and typecast from the 'adm.race_control_messages' source.
+    columns:
+      - name: time
+        description: "Timestamp of the race control message."
+        tests:
+          - not_null
+      - name: message_category
+        description: "Category of the message."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Other', 'Drs', 'CarEvent', 'Flag', 'SafetyCar']
+      - name: message
+        description: "Message text from race control."
+        tests:
+          - not_null
+      - name: event_name
+        description: "Name of event during which the message was sent."
+        tests:
+          - not_null
+      - name: event_type
+        description: "Type of session"
+        tests:
+          - not_null   
+          - accepted_values:
+              values: ['Race', 'Qualifying']
+  - name: stg_laps
+    description: Staging model for lap performance data, cleaned and typed from the `adm.laps` source
+    columns:
+      - name: driver_code
+        description: "Driver's 3-letter code"
+        tests:
+          - not_null
+      - name: driver_number
+        description: "Official driver number."
+        tests:
+          - not_null
+      - name: lap_duration
+        description: "Total lap time."
+        tests:
+          - not_null
+      - name: lap_number
+        description: "The lap number within the session."
+        tests:
+          - not_null
+      - name: compound
+        description: "Tyre compound used"
+        tests: 
+          - not_null
+      - name: tire_life
+        description: "Number of laps completed on the current set of tires."
+        tests: 
+          - not_null
+      - name: is_fresh_tire
+        description: "Whether the tires are fresh at current lap."
+        tests:
+          - accepted_values:
+              values: [true, false]
+      - name: lap_start_time
+        description: "Time whhen the lap began."
+        tests:
+          - not_null
+      - name: is_accurate
+        description: "Boolean flag indicating if the lap timing is accurate."
+        tests:
+          - accepted_values:
+              values: [true, false]
+      - name: event_name
+        description: "Name of the race event."
+        tests:
+          - not_null
+      - name: event_type
+        description: "Type of session"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Race', 'Qualifying']
+      - name: event_date
+        description: "Date of the session."
+        tests:
+          - not_null
+  - name: stg_car_data
+    description: Staging model for car data sourced from the `adm.car_data` table
+    columns:
+      - name: number
+        tests:
+          - not_null
+      - name: date
+        description: "Timestamp of the data capture."
+        tests:
+          - not_null
+      - name: rpm
+        tests:
+          - not_null
+      - name: speed
+        description: "Vehicle speed in km/h."
+        tests:
+          - not_null
+      - name: n_gear
+        description: "Current gear number."
+        tests:
+          - not_null
+      - name: throttle_number
+        tests:
+          - not_null
+      - name: brake
+        description: "Whether the brake was applied"
+        tests:
+          - not_null
+          - accepted_values:
+              values: [true, false]
+      - name: drs
+        description: "DRS activation level."
+        tests:
+          - not_null
+      - name: source
+        description: "Data source name"
+        tests:
+          - not_null
+      - name: session_duration
+        description: "Session time at the data point."
+        tests:
+          - not_null
+      - name: driver_number
+        description: "Numeric identifier of the driver."
+        tests:
+          - not_null
+      - name: event_name
+        description: "Name of the event."
+        tests:
+          - not_null
+      - name: event_type
+        description: "Type of session (e.g., Practice, Qualifying, Race)."
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Race', 'Qualifying']

@@ -1,0 +1,11 @@
+{
+    "folders": [
+      {
+        "path": "."
+      }
+    ],
+    "settings": {
+      "dbt.perspectiveTheme": "Vintage",
+      "dbt.queryLimit": 100000
+    }
+  }

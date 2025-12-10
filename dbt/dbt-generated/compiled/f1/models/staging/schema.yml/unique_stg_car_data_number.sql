@@ -1,0 +1,14 @@
+
+    
+    
+
+select
+    number as unique_field,
+    count(*) as n_records
+
+from "admexam2"."main"."stg_car_data"
+where number is not null
+group by number
+having count(*) > 1
+
+

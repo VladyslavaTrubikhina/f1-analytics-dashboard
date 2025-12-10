@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="duckdb.metabase-driver">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/resources/plugins/duckdb.metabase-driver.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

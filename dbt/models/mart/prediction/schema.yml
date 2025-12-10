@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: test_predictions
+    description: "Predictions made data"
+    columns:
+      - name: test_id
+        tests:
+          - not_null
+      - name: train_pit_stops_count
+        tests:
+          - not_null
+      - name: test_pit_stops_count
+        tests:
+          - not_null
+      - name: number_of_votes
+        tests:
+          - not_null
+

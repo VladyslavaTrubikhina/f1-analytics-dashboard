@@ -1,0 +1,11 @@
+WITH star AS (
+    SELECT 
+        ROW_NUMBER() OVER (ORDER BY event_name, event_date DESC) AS id,
+        event_name,
+        event_date
+    FROM (
+        SELECT DISTINCT event_name, event_date
+        FROM {{ ref("stg_schedule") }}
+    )
+)
+SELECT * FROM star

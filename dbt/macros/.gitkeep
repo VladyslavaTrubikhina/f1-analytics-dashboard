@@ -1,0 +1,9 @@
+SELECT
+    {{ min_max_scale('compound_num', 'compound_num') }} AS compound_num,
+    {{ min_max_scale('speed_fl', 'speed_fl') }} AS speed_fl,
+    {{ min_max_scale('speed_st', 'speed_st') }} AS speed_st,
+    {{ min_max_scale('air_temp_num', 'air_temp_num') }} AS air_temp_num,
+    {{ min_max_scale('track_temp_num', 'track_temp_num') }} AS track_temp_num,
+    {{ min_max_scale('humidity_num', 'humidity_num') }} AS humidity_num,
+    pit_stops_count
+FROM {{ ref('train_data') }}
